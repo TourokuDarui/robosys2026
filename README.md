@@ -8,6 +8,12 @@
 
 標準入力（パイプ）とファイル指定の両方に対応しています。
 
+## 想定される利用シーン
+
+- **SNSやチャットでの暗号遊び**: 友人同士でちょっとした秘密のメッセージやクイズをやり取りしたいとき
+- **テキストの簡易的な目隠し**: メモやログファイルの内容を、パッと見で読めない状態（難読化）にして保存したいとき
+- **古典暗号の学習・体験**: 日本語がローマ字化されて暗号文へ変換される仕組みを、Linuxコマンドのパイプライン処理で手軽に体験したいとき
+
 ## 特徴
 
 - 日本語（漢字・かな）対応
@@ -29,25 +35,25 @@
 ## インストール方法
 
 ### 1. リポジトリをクローンします
-git clone [https://github.com/TourokuDarui/robosys2026.git](https://github.com/TourokuDarui/robosys2026.git)
+
 ```bash
-cd robosys2026
+$ git clone [https://github.com/TourokuDarui/robosys2026.git](https://github.com/TourokuDarui/robosys2026.git)
+$ cd robosys2026
 ```
 　　
 ### 2. 依存ライブラリをインストールします
 ```bash
-pip install -r requirements.txt
+$ pip install -r requirements.txt
 ```
 ※ externally-managed-environment エラーが出る場合は、以下を実行してください
 ```bash
-pip install --user --break-system-packages -r requirements.txt
+$ pip install --user --break-system-packages -r requirements.txt
 ```
 
 ### 3.実行権限を付与し、パスの通ったディレクトリ（~/.local/bin など）に配置します
 ```bash
-chmod +x kryptos
-mkdir -p ~/.local/bin
-cp kryptos ~/.local/bin/kryptos
+$ chmod +x kryptos
+$ mkdir -p ~/.local/bin cp kryptos ~/.local/bin/kryptos
 ```
 
 ## 使用例
@@ -55,36 +61,38 @@ cp kryptos ~/.local/bin/kryptos
 ### 1. 標準入力（パイプ）から暗号化・復号する
 暗号化（デフォルトのシフト数: 3）
 ```bash
-echo "明日の15時に東京駅で待ち合わせしましょう。" | kryptos
-#出力例: dvklwdqr15mlqlwrxnbxhnlghpdfkldzdvhvklpdvkbrx。
+$ echo "明日の15時に東京駅で待ち合わせしましょう。" | kryptos
+dvklwdqr15wrnlqlwrxnbxhnlghpdfkldzdvhvklpdvkbrx.
 ```
 
 パイプでつないで復号（-d オプション）
 ```bash
-echo "明日の15時に東京駅で待ち合わせしましょう。" | kryptos | kryptos -d
-#出力例: ashitano15jinitoukyouekidemachiawaseshimashou。 
+$ echo "明日の15時に東京駅で待ち合わせしましょう。" | kryptos | kryptos -d
+ashitano15tokinitoukyouekidemachiawaseshimashou. 
 ```
 
 ### 2. シフト数を指定する（-s / --shift）
 10文字ずらして暗号化
 ```bash
-echo "Hello, WSL!" | kryptos -s 10
+$ echo "Hello, WSL!" | kryptos -s 10
+Rovvy, GCV!
 ```
 
 10文字ずらした暗号を復号
 ```bash
-echo "Rovvy, GCV!" | kryptos -d -s 10
+$ echo "Rovvy, GCV!" | kryptos -d -s 10
+Hello, WSL!
 ```
 
 ### 3.ファイルを指定して変換する
 ファイルを暗号化して別ファイルに保存
 ```bash
-kryptos input.txt > encrypted.txt
+$ kryptos input.txt > encrypted.txt
 ```
 
 暗号化ファイルを復号して画面に表示
 ```bash
-kryptos -d encrypted.txt
+$ kryptos -d encrypted.txt
 ```
 
 | オプション | 説明 |
