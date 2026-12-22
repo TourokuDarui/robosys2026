@@ -107,8 +107,6 @@ kryptos -d encrypted.txt
 
 - 本ソフトウェアの日本語ローマ字変換機能には [pykakasi](https://github.com/miurahr/pykakasi) を使用しています。
 - 実装およびテストコードの作成にあたっては、AIアシスタント（Gemini）の助言を参考にしました。
-- このパッケージは、aaa由来のコード（© 2025 Hoge Fuge）を利用しています。
-- このパッケージのコードの一部は、下記のスライド（CC BY-SA 4.0 by Taro Suzuki）のものを、本人の許可を得て自身の著作としたものです。
 - https://github.com/tarolab-cit/lectures/tree/main/robosys2026
 
 ## 著作権とLICENSE
