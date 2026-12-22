@@ -35,7 +35,6 @@
 ## インストール方法
 
 ### 1. リポジトリをクローンします
-
 ```bash
 $ git clone [https://github.com/TourokuDarui/robosys2026.git](https://github.com/TourokuDarui/robosys2026.git)
 $ cd robosys2026
@@ -50,7 +49,7 @@ $ pip install -r requirements.txt
 $ pip install --user --break-system-packages -r requirements.txt
 ```
 
-### 3.実行権限を付与し、パスの通ったディレクトリ（~/.local/bin など）に配置します
+### 3. 実行権限を付与し、パスの通ったディレクトリ（~/.local/bin など）に配置します
 ```bash
 $ chmod +x kryptos
 $ mkdir -p ~/.local/bin cp kryptos ~/.local/bin/kryptos
@@ -84,7 +83,7 @@ $ echo "Rovvy, GCV!" | kryptos -d -s 10
 Hello, WSL!
 ```
 
-### 3.ファイルを指定して変換する
+### 3. ファイルを指定して変換する
 ファイルを暗号化して別ファイルに保存
 ```bash
 $ kryptos input.txt > encrypted.txt
