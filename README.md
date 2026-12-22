@@ -36,10 +36,10 @@
 
 ### 1. リポジトリをクローンします
 ```bash
-$ git clone [https://github.com/TourokuDarui/robosys2026.git](https://github.com/TourokuDarui/robosys2026.git)
+$ git clone https://github.com/TourokuDarui/robosys2026.git
 $ cd robosys2026
 ```
-　　
+
 ### 2. 依存ライブラリをインストールします
 ```bash
 $ pip install -r requirements.txt
@@ -52,7 +52,8 @@ $ pip install --user --break-system-packages -r requirements.txt
 ### 3. 実行権限を付与し、パスの通ったディレクトリ（~/.local/bin など）に配置します
 ```bash
 $ chmod +x kryptos
-$ mkdir -p ~/.local/bin cp kryptos ~/.local/bin/kryptos
+$ mkdir -p ~/.local/bin 
+$ cp kryptos ~/.local/bin/kryptos
 ```
 
 ## 使用例
